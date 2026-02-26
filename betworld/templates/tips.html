@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Predict | VIP Tips</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>Prime<span>Predict</span></h2>
+            </div>
+            <nav class="main-nav">
+                <ul> 
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('tips') }}" class="active">Tips</a></li>
+                    <li><a href="{{ url_for('about_us') }}">About Us</a></li>
+                    <li><a href="{{ url_for('login') }}">Login</a></li> 
+                </ul>    
+            </nav>
+        </div>
+    </header>
+
+    <div class="status-bar">
+        <span id="user-status-badge" class="status-badge status-free">User Status: Checking...</span>
+    </div>
+
+<main class="tips-container">
+        <div class="section-title">
+            <h1>Daily <span id="title-mode">Free</span> Predictions</h1>
+            <p>Accurate insights for today's matches.</p>
+        </div>
+
+        <!-- DAY OF WEEK SELECTOR (links to server route for correct context) -->
+        <div class="day-selector">
+            {% for d in days %}
+            <a class="day-btn{% if d.is_active %} active{% endif %}"
+               href="{{ url_for('tips', day_index=d.index) }}"
+               aria-current="{{ 'date' if d.is_active else '' }}">
+               {{ d.label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <div id="selected-date" class="selected-date">{{ display_date }}</div>
+        <div id="cards-wrapper"></div>
+
+        <div id="upgrade-promo" class="upgrade-banner">
+            <h3>🔒 You are missing out on High-Value Odds!</h3>
+            <p style="color: #aaa; margin-top: 5px;">Upgrade to VIP to see full team names, exact odds, and our 90% confidence picks.</p>
+            <a href="{{ url_for('index') }}" class="btn-upgrade">UNLOCK VIP ACCESS</a>
+        </div>
+    </main>
+
+
+<script>
+    // ONLY CLIENT SIDE UI STUFF HERE
+    document.addEventListener("DOMContentLoaded", function() {
+        const userStatus = localStorage.getItem('userStatus') || 'free';
+        const promo = document.getElementById('upgrade-promo');
+        
+        if(userStatus === 'free') {
+            promo.style.display = 'block';
+            document.querySelectorAll('.gated-content').forEach(el => {
+                el.style.filter = 'blur(5px)';
+                el.title = "VIP Only";
+            });
+        } else {
+            promo.style.display = 'none';
+        }
+    });
+</script>
+
+    <section class="social-hub">
+    <h3>Join the <span>VIP Community</span></h3>
+    <p style="color: #888; margin-bottom: 20px;">Get instant alerts, live scores, and exclusive free tips.</p>
+    
+    <div class="social-icons">
+        <a href="https://www.facebook.com/PrimePredict/" target="_blank" class="social-btn fb">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://x.com/YOUR_PROFILE_LINK" target="_blank" class="social-btn x">
+            <i class="fa-brands fa-x-twitter"></i>
+        </a>
+
+        <a href="https://t.me/YOUR_TELEGRAM_CHANNEL" target="_blank" class="social-btn tg">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+
+        <a href="https://instagram.com/YOUR_INSTAGRAM_LINK" target="_blank" class="social-btn ig">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+</section>
+    <footer class="main-footer">
+        <p>&copy; 2025 Prime Predict. Tips are for entertainment purposes only. Gamble Responsibly.</p>
+    </footer>
+
+    <script>
+        // Live tips frontend: fetch from backend API and render
+        const cardsWrapper = document.getElementById('cards-wrapper');
+        const statusBadge = document.getElementById('user-status-badge');
+        const titleMode = document.getElementById('title-mode');
+        const upgradePromo = document.getElementById('upgrade-promo');
+        const dayButtons = document.querySelectorAll('.day-btn');
+        const selectedDateDiv = document.getElementById('selected-date');
+
+        const userStatus = localStorage.getItem('userStatus') || 'free';
+        if (userStatus === 'premium') {
+            statusBadge.textContent = "✅ VIP MEMBER ACCESS";
+            statusBadge.className = "status-badge status-premium";
+            titleMode.textContent = "VIP";
+            titleMode.style.color = "#f1c40f";
+        } else {
+            statusBadge.textContent = "⚠️ FREE VIEW (LIMITED)";
+            statusBadge.className = "status-badge status-free";
+            upgradePromo.style.display = "block";
+        }
+
+        // Selected date label = Today (live)
+        function setTodayLabel() {
+            // Server provides display_date; keep as-is and add note.
+            selectedDateDiv.textContent = `${selectedDateDiv.textContent} — Live fixtures`;
+        }
+
+        function tipCardHTML(t) {
+            const labelColor = t.label === 'Home' ? '#2ecc71' : (t.label === 'Away' ? '#e74c3c' : '#f1c40f');
+            const probText = `${Math.round(t.probs.home*100)}% / ${Math.round(t.probs.draw*100)}% / ${Math.round(t.probs.away*100)}%`;
+            return `
+                <div class="tip-card">
+                    <div class="card-header">
+                        <span>${t.league || '—'}</span>
+                        <span><i class="far fa-clock"></i> ${t.time || ''} · ${t.status || ''}${t.minute ? ' '+t.minute+'\'' : ''}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="matchup">
+                            <div class="team-name">${t.home || 'Home'}</div>
+                            <div class="vs">${(t.home_goals ?? '-')}-${(t.away_goals ?? '-')}</div>
+                            <div class="team-name">${t.away || 'Away'}</div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span class="stat-label">PREDICTION</span>
+                                <span class="stat-value" style="color:${labelColor}">${t.label} Win</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">CONFIDENCE</span>
+                                <span class="stat-value">${t.confidence}%</span>
+                            </div>
+                        </div>
+                        <div class="confidence-wrapper">
+                            <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:3px; color:#aaa;">
+                                <span>H/D/A</span>
+                                <span>${probText}</span>
+                            </div>
+                            <div class="confidence-bar-bg">
+                                <div class="confidence-fill" style="width: ${t.confidence}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        async function loadLiveTips() {
+            setTodayLabel();
+            cardsWrapper.innerHTML = '<p style="color:#888; text-align:center; padding:20px;">Loading live matches...</p>';
+            try {
+                const res = await fetch('/api/tips/live');
+                const data = await res.json();
+                if (!data.ok) {
+                    cardsWrapper.innerHTML = `<p style="color:#e67e22; text-align:center; padding:20px;">${data.error || 'Failed to load live tips.'}</p>`;
+                    return;
+                }
+                const tips = data.tips || [];
+                if (tips.length === 0) {
+                    cardsWrapper.innerHTML = '<p style="color:#888; text-align:center; padding:30px;">No live matches at the moment.</p>';
+                    return;
+                }
+                cardsWrapper.innerHTML = '';
+                tips.forEach(t => cardsWrapper.insertAdjacentHTML('beforeend', tipCardHTML(t)));
+            } catch (e) {
+                cardsWrapper.innerHTML = `<p style=\"color:#e74c3c; text-align:center; padding:20px;\">${e}</p>`;
+            }
+        }
+
+        // Visual selection: mark today's button; clicking reloads live tips
+        // Links navigate; just enhance by fetching live tips without interfering
+        dayButtons.forEach(() => {/* navigation handles day change */});
+
+        loadLiveTips();
+        setInterval(loadLiveTips, 60000); // refresh every 60s
+    </script>
+</body>
+</html>

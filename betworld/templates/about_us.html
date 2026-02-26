@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About us</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-area">
+            <h2>Prime<span>Predict</span></h2>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('about_us') }}" class="active">About Us</a></li>
+                <li><a href="{{ url_for('tips') }}">Tips</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="banner">
+            <img src="{{ url_for('static', filename='images/fans.jpg') }}" alt="Betworld Banner - Sports action">
+            <div class="banner-overlay">
+                <h1>The History Of The Game Starts Here.</h1>
+            </div>
+        </section>
+
+        <section class="welcome-text-area">
+            <h2>Welcome to <span>Prime Predict</span></h2>
+            <p class="about-description">
+                <strong>Who We Are</strong> — At Prime Predict, we bridge the gap between passion and precision. Powered by advanced algorithms and real-time market analysis, we provide <span class="highlight">high-accuracy predictions</span> you can trust. Whether you are tracking a live match or planning your next big win, our system delivers instant up-to-the-second live score updates and data-driven insights, ensuring you never miss a beat in the world of sports.
+            </p>
+            <p class="about-description">
+                <strong>Our Philosophy</strong> — Successful betting requires more than luck—it requires intelligence. We treat sports analysis as a science, using technology to uncover patterns that the average eye might miss.
+            </p>
+            <div class="about-description">
+                <span class="highlight">What We Deliver</span>
+                <ul style="list-style: none; margin-top: 10px;">
+                    <li>• Precision: Algorithms that strip away bias and focus on the stats that matter.</li>
+                    <li>• Speed: Real-time updates that keep you ahead of the game.</li>
+                    <li>• Trust: Transparent, data-backed insights designed to improve your strike rate.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="section-header">
+                <h2>What Our <span class="highlight">Winners</span> Say</h2>
+                <p class="subtitle">Real results from our VIP community.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="review-card">
+                    <div class="user-profile">
+                        <div class="avatar">JM</div>
+                        <div class="user-info">
+                            <h4>John Mwangi</h4>
+                            <span class="user-type">VIP Member</span>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"I was skeptical at first, but the <span class="highlight">Gold Package</span> paid for itself in just two days. The accuracy on the live updates is insane. Finally found a site that actually delivers."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="user-profile">
+                        <div class="avatar">SK</div>
+                        <div class="user-info">
+                            <h4>Sarah K.</h4>
+                            <span class="user-type">Platinum Member</span>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Prime Predict changed my strategy completely. The <span class="highlight">confidence meter</span> helps me avoid risky games. I'm up 40% this month alone. Highly recommended!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="user-profile">
+                        <div class="avatar">DO</div>
+                        <div class="user-info">
+                            <h4>David Ochieng</h4>
+                            <span class="user-type">Silver Member</span>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★☆</div>
+                    <p class="review-text">"Great interface and very fast live scores. The daily free tips are good, but the <span class="highlight">Premium odds</span> are where the real value is. Customer support is also very responsive."</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="social-hub">
+            <h3>Join the <span>VIP Community</span></h3>
+            <p style="color: #888; margin-bottom: 20px;">Get instant alerts, live scores, and exclusive free tips.</p>
+            <div class="social-icons">
+                <a href="https://facebook.com/YOUR_PAGE_LINK" target="_blank" class="social-btn fb"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://x.com/YOUR_PROFILE_LINK" target="_blank" class="social-btn x"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://t.me/YOUR_TELEGRAM_CHANNEL" target="_blank" class="social-btn tg"><i class="fab fa-telegram-plane"></i></a>
+                <a href="https://instagram.com/YOUR_INSTAGRAM_LINK" target="_blank" class="social-btn ig"><i class="fab fa-instagram"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Prime Predict. Tips are for entertainment purposes only. Gamble Responsibly.</p>
+    </footer>
+</body>
+</html>

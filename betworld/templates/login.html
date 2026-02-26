@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimePredict | Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .auth-container { max-width: 420px; margin: 60px auto; background: #111; border: 1px solid #1f1f1f; border-radius: 12px; padding: 28px; }
+    .auth-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+    .auth-sub { color: #9aa0a6; margin-bottom: 18px; font-size: 0.95rem; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display:block; font-size: 0.9rem; margin-bottom: 6px; color: #bbb; }
+    .form-control { width: 100%; padding: 12px 12px; border-radius: 8px; border: 1px solid #2a2a2a; background: #0b0b0b; color: #e6e6e6; outline: none; }
+    .form-control:focus { border-color: #3a86ff; box-shadow: 0 0 0 2px rgba(58,134,255,.2); }
+    .btn { width: 100%; padding: 12px; margin-top: 6px; border: none; border-radius: 8px; background: #3a86ff; color: #fff; font-weight: 600; cursor: pointer; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .muted { color: #9aa0a6; font-size: .85rem; text-align: center; margin-top: 12px; }
+    .alt { text-align:center; margin: 14px 0; color: #888; font-size:.85rem; }
+    .msg { margin-top: 10px; font-size: .9rem; }
+    .msg.error { color: #ff6b6b; }
+    .msg.success { color: #51cf66; }
+    .tos { font-size: .8rem; color: #888; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <div class="nav-container">
+      <div class="logo"><h2>Prime<span>Predict</span></h2></div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('tips') }}">Tips</a></li>
+          <li><a href="{{ url_for('about_us') }}">About Us</a></li>
+          <li><a href="{{ url_for('login') }}" class="active">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="auth-container">
+      <div class="auth-title">Sign in</div>
+      <div class="auth-sub">Access your account to view VIP tips. Your access level is verified on the server after login and payment.</div>
+
+      <!-- SECURITY MODEL (important):
+           - Never trust localStorage to grant VIP. Treat it as cosmetic only.
+           - Server issues an HttpOnly, Secure, SameSite Lax/Strict session cookie after successful login.
+           - Tips API must check the authenticated user server-side and verify active subscription before returning VIP data.
+           - CSRF token must be embedded by the server and validated on POST.
+      -->
+
+      <form id="login-form" method="POST" action="/auth/login" novalidate>
+        <!-- Inject a real CSRF token from your Flask backend (Flask-WTF or own implementation) -->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() if csrf_token is defined else '' }}" />
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required minlength="8" />
+        </div>
+
+        <button id="btn-login" type="submit" class="btn">Sign in</button>
+        <div id="login-msg" class="msg" role="alert" aria-live="polite"></div>
+      </form>
+
+      <div class="alt">or</div>
+
+      <form id="magic-form" method="POST" action="/auth/magic/start" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() if csrf_token is defined else '' }}" />
+        <div class="form-group">
+          <label for="magic-email">Email for one-time code</label>
+          <input type="email" id="magic-email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <button id="btn-magic" type="submit" class="btn" style="background:#10b981">Send sign-in code</button>
+        <div class="tos">By continuing you agree to our Terms. Anti-fraud in effect: repeated chargebacks or abuse leads to access revocation.</div>
+        <div id="magic-msg" class="msg" role="alert" aria-live="polite"></div>
+      </form>
+
+    </div>
+  </main>
+
+  <script>
+    // Client JS focuses on UX; all access control is enforced server-side.
+    // After successful login the server should set an HttpOnly session cookie and redirect here with 200 or JSON ok.
+    const loginForm = document.getElementById('login-form');
+    const loginMsg = document.getElementById('login-msg');
+    const btnLogin = document.getElementById('btn-login');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginMsg.textContent = '';
+      btnLogin.disabled = true;
+      try {
+        const fd = new FormData(loginForm);
+        const res = await fetch(loginForm.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: fd,
+          credentials: 'include' // include cookies for same-origin
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) {
+          loginMsg.className = 'msg error';
+          loginMsg.textContent = data.error || 'Invalid credentials.';
+        } else {
+          // Server should determine entitlement and store it in the session.
+          // Optionally reflect a cosmetic badge in localStorage; DO NOT trust it for access control.
+          localStorage.setItem('userStatus', data.entitlement === 'vip' ? 'premium' : 'free');
+          loginMsg.className = 'msg success';
+          loginMsg.textContent = 'Login successful. Redirecting...';
+          setTimeout(() => { window.location.href = '/tips'; }, 600);
+        }
+      } catch (err) {
+        loginMsg.className = 'msg error';
+        loginMsg.textContent = 'Network error. Try again.';
+      } finally {
+        btnLogin.disabled = false;
+      }
+    });
+
+    const magicForm = document.getElementById('magic-form');
+    const magicMsg = document.getElementById('magic-msg');
+    const btnMagic = document.getElementById('btn-magic');
+
+    magicForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      magicMsg.textContent = '';
+      btnMagic.disabled = true;
+      try {
+        const fd = new FormData(magicForm);
+        const res = await fetch(magicForm.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: fd,
+          credentials: 'include'
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) {
+          magicMsg.className = 'msg error';
+          magicMsg.textContent = data.error || 'Could not send code.';
+        } else {
+          magicMsg.className = 'msg success';
+          magicMsg.textContent = 'Check your email for a one-time sign-in code.';
+        }
+      } catch (err) {
+        magicMsg.className = 'msg error';
+        magicMsg.textContent = 'Network error. Try again.';
+      } finally {
+        btnMagic.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

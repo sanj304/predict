@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Predict - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    </head>
+<body>
+    
+    <header class="main-header">
+        <div class="logo-area">
+            <h2>Prime<span>Predict</span></h2>
+        </div>
+        <nav class="main-nav">
+            <ul> 
+                <li><a href="{{ url_for('index') }}" class="active">Home</a></li>
+                <li><a href="{{ url_for('about_us') }}">About Us</a></li>
+                <li><a href="{{ url_for('tips') }}">Tips</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li> 
+            </ul>    
+        </nav>
+    </header>
+
+    <main>
+        <section class="banner">
+            <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="Betworld Banner - Sports action">
+            <div class="banner-overlay">
+                <h1>The Thrill Of The Game Starts Here.</h1>
+                <p>Get the best odds and tips on all your favorite sports events, live and pre-match.</p>
+            </div>
+        </section>
+
+
+        
+        <section class="text-align-center">
+            
+            <section class="welcome-text-area">
+                <h2>Welcome to <span>Prime Predict</span></h2>
+            </section>
+        </section>
+    </main>
+
+        <section id="pricing" style="background-color: #050505; color: white; padding: 50px 20px; font-family: sans-serif;">
+    <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+        
+        <h2 style="color: white; letter-spacing: 2px; margin-bottom: 10px;">PRICING</h2>
+        <h3 style="margin-bottom: 40px; font-weight: normal;">Get VIP Membership</h3>
+
+        <div class="pricing-grid" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+
+            <div class="card" style="background: #121212; border: 1px solid #333; border-radius: 10px; padding: 30px; width: 300px; text-align: left; position: relative;">
+                <h4 style="color: #2ecc71; text-align: center; margin-bottom: 10px;">Silver</h4>
+                <div style="text-align: center; font-size: 2rem; font-weight: bold; margin-bottom: 20px;">
+                    <span style="font-size: 1rem;">KSH</span> 200 <span style="font-size: 1rem; color: #777;">/Day</span>
+                </div>
+                <ul style="list-style: none; padding: 0; line-height: 2;">
+                    <li>✅ Every day is game day!</li>
+                    <li>✅ Access 24 hours VIP predictions</li>
+                    <li>✅ Expert Football Predictions</li>
+                </ul>
+                <button onclick="handlePayment('silver', 200)" style="width: 100%; padding: 15px; margin-top: 20px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem;">
+                    Get Started Now
+                </button>
+            </div>
+
+            <div class="card" style="background: #0f1c15; border: 2px solid #2ecc71; border-radius: 10px; padding: 30px; width: 300px; text-align: left; position: relative; box-shadow: 0 0 15px rgba(46, 204, 113, 0.2);">
+                <div style="position: absolute; top: 10px; right: 10px; background: #f1c40f; color: black; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">★ Popular</div>
+                <h4 style="color: #2ecc71; text-align: center; margin-bottom: 10px;">Gold</h4>
+                <div style="text-align: center; font-size: 2rem; font-weight: bold; margin-bottom: 20px;">
+                    <span style="font-size: 1rem;">KSH</span> 700 <span style="font-size: 1rem; color: #777;">/Week</span>
+                </div>
+                <ul style="list-style: none; padding: 0; line-height: 2;">
+                    <li>✅ Get the scoop on this week's matches</li>
+                    <li>✅ Full week of VIP predictions</li>
+                    <li>✅ Unbeatable odds</li>
+                </ul>
+                <button onclick="handlePayment('gold', 700)" style="width: 100%; padding: 15px; margin-top: 20px; background: #2ecc71; color: black; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: bold;">
+                    Get Started Now
+                </button>
+            </div>
+
+            <div class="card" style="background: #121212; border: 1px solid #333; border-radius: 10px; padding: 30px; width: 300px; text-align: left; position: relative;">
+                <h4 style="color: #2ecc71; text-align: center; margin-bottom: 10px;">Platinum</h4>
+                <div style="text-align: center; font-size: 2rem; font-weight: bold; margin-bottom: 20px;">
+                    <span style="font-size: 1rem;">KSH</span> 2000 <span style="font-size: 1rem; color: #777;">/Month</span>
+                </div>
+                <ul style="list-style: none; padding: 0; line-height: 2;">
+                    <li>✅ Plan ahead with monthly tips</li>
+                    <li>✅ Unlimited VIP access</li>
+                    <li>✅ Winning streak starts here</li>
+                </ul>
+                <button onclick="handlePayment('platinum', 2000)" style="width: 100%; padding: 15px; margin-top: 20px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem;">
+                    Get Started Now
+                </button>
+            </div>
+
+        </div>
+
+        <div style="margin-top: 40px; border-top: 1px solid #333; padding-top: 20px;">
+            <p>Just want to look around?</p>
+            <button onclick="accessFreeVersion()" style="background: transparent; border: 1px solid #777; color: #aaa; padding: 10px 30px; border-radius: 5px; cursor: pointer;">
+                Continue as Free User
+            </button>
+        </div>
+
+    </div>
+</section>
+        
+
+<script>
+    // 1. Handle Payment Logic
+    function handlePayment(plan, amount) {
+        // In a real app, this is where you'd call your Payment API (e.g., M-Pesa STK Push)
+        // Example: initiateMPesaPayment(phoneNumber, amount)...
+        
+        const confirmPay = confirm(`Simulating Payment Provider...\n\nPay KSH ${amount} for the ${plan.toUpperCase()} plan?`);
+
+        if (confirmPay) {
+            alert("Payment Successful! Accessing Premium Tips...");
+            
+            // 2. Save Premium Status to Local Storage
+            // This acts as a "cookie" to remember they paid
+            localStorage.setItem('userStatus', 'premium');
+            localStorage.setItem('planType', plan);
+            
+            // 3. Redirect to the Tips Page
+            window.location.href = "{{ url_for('tips') }}";
+        } else {
+            alert("Payment Cancelled.");
+        }
+    }
+
+    // 4. Handle Free Version Logic
+    function accessFreeVersion() {
+        localStorage.setItem('userStatus', 'free');
+        window.location.href = "{{ url_for('tips') }}";
+    }
+</script>
+<section class="social-hub">
+    <h3>Join the <span>VIP Community</span></h3>
+    <p style="color: #888; margin-bottom: 20px;">Get instant alerts, live scores, and exclusive free tips.</p>
+    
+    <div class="social-icons">
+        <a href="https://facebook.com/YOUR_PAGE_LINK" target="_blank" class="social-btn fb">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://x.com/YOUR_PROFILE_LINK" target="_blank" class="social-btn x">
+            <i class="fa-brands fa-x-twitter"></i>
+        </a>
+
+        <a href="https://t.me/YOUR_TELEGRAM_CHANNEL" target="_blank" class="social-btn tg">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+
+        <a href="https://instagram.com/YOUR_INSTAGRAM_LINK" target="_blank" class="social-btn ig">
+            <i class="fab fa-instagram"></i>
+        </a>  
+               
+    </div>
+</section>
+
+    
+    <footer class="main-footer">
+     <p>&copy; 2025 Prime Predict. Tips are for entertainment purposes only. Gamble Responsibly.</p>
+    </footer>
+
+</body>
+</html>
